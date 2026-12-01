@@ -58,6 +58,8 @@ In the replacement demo, tap **Validate text** (「校验文本」) with `hello`
 
 When integrating your own Android SDK, use [`interface.uts`](demo/uni_modules/ljh-sdk-starter/utssdk/interface.uts) for the public types and [`app-android/index.uts`](demo/uni_modules/ljh-sdk-starter/utssdk/app-android/index.uts) for the native calls. The [Vue page](demo/pages/index/index.vue) shows how to import from `@/uni_modules/ljh-sdk-starter` and stop listening on page hide or unload. Use `@UTSJS.keepAlive` for a callback that can fire more than once. [DCloud UTS plugin guide](https://uniapp.dcloud.net.cn/plugin/uts-plugin.html)
 
+See also the sister tool [aar2uts](https://github.com/LeeJUNhao791/aar2uts) for working with Android AARs and UTS wrappers.
+
 ## License
 
 Read the [contribution guide](CONTRIBUTING.md) before reporting an issue or sending a change.
