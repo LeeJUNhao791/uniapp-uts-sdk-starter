@@ -4,9 +4,13 @@ Dates are GitHub Release publication dates in UTC.
 
 ## Unreleased
 
+## [v0.2.3](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/tag/v0.2.3) - 2026-12-01
+
 - Refresh release links and add contribution guidance for Android AAR checks. [#3](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/3)
 - Add a GitHub bug report form. [#4](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/4)
 - Add a pull request template that distinguishes AAR/Java checks, UTS compilation, and actual Android device checks. [#5](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/5)
+- Add the release changelog covering `v0.2.2` and earlier releases. [#6](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/6)
+- Cross-link the sister tool [aar2uts](https://github.com/LeeJUNhao791/aar2uts) in both the Chinese and English READMEs.
 
 ## [v0.2.2](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/tag/v0.2.2) - 2026-11-22
 
