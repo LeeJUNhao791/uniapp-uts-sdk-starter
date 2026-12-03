@@ -10,7 +10,7 @@ Connect an Android library (AAR) to a uni-app Vue 3 page through a UTS plugin. B
 
 <img src="docs/images/pixel-4-xl-callback.png" width="260" alt="The sample app on a Pixel 4 XL showing the DEMO-0001 callback result">
 
-The screenshot shows the immediate callback in v0.1.1. The current sample also includes a delayed callback.
+The screenshot demonstrates the **v0.1.1** immediate-callback baseline; **v0.2.x** adds delayed callbacks (with stale-subscription filtering) and the standalone AAR replacement guides (below and [docs/replace-aar.md](docs/replace-aar.md)).
 
 ## Build the sample AAR
 
@@ -58,7 +58,12 @@ In the replacement demo, tap **Validate text** (「校验文本」) with `hello`
 
 When integrating your own Android SDK, use [`interface.uts`](demo/uni_modules/ljh-sdk-starter/utssdk/interface.uts) for the public types and [`app-android/index.uts`](demo/uni_modules/ljh-sdk-starter/utssdk/app-android/index.uts) for the native calls. The [Vue page](demo/pages/index/index.vue) shows how to import from `@/uni_modules/ljh-sdk-starter` and stop listening on page hide or unload. Use `@UTSJS.keepAlive` for a callback that can fire more than once. [DCloud UTS plugin guide](https://uniapp.dcloud.net.cn/plugin/uts-plugin.html)
 
-See also the sister tool [aar2uts](https://github.com/LeeJUNhao791/aar2uts) for working with Android AARs and UTS wrappers.
+### Using with the sister tool `aar2uts`
+
+This starter repository provides the runnable Gradle + HBuilderX + Vue 3 reference project for building an AAR from source and verifying callback lifecycles on a device. When you already have a prebuilt vendor `.aar` or `.jar`, the sister tool [aar2uts](https://github.com/LeeJUNhao791/aar2uts) (Python 3.11+ stdlib only; no JDK or Gradle required for core static inspection) complements it:
+
+- **`aar2uts inspect <sdk.aar>`**: Statically inspects `AndroidManifest.xml` (package, `minSdkVersion`, permissions, `<service>`/`<receiver>`), JVM `.class` public APIs and callback interfaces, and 16 KB ELF `PT_LOAD` page alignment for 64-bit `.so` libraries, outputting a structured JSON report.
+- **`aar2uts generate <sdk.aar> --out <new-plugin-dir> --plugin-id <id>`**: Scaffolds a new `utssdk` Android plugin (`interface.uts`, `app-android/config.json`, `app-android/index.uts`, and copied `libs/`) embedding `@UTSJS.keepAlive` and this starter's `activeSubscriptionId` staleness guard (refusing to overwrite an existing `--out` path). Refine any inferred `any` types or permissions, then package an HBuilderX custom debug base and verify on a physical device using this starter's workflow.
 
 ## License
 

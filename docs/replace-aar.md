@@ -57,4 +57,4 @@ cp -R examples/text-check/demo/. demo/
 | 保留默认输入 `hello`，点「校验文本」 | 页面显示 `长度 5` |
 | 点「清空输入」，再点「校验文本」 | 页面显示 `错误 EMPTY_INPUT` |
 
-本例长度按 Java 字符串的 UTF-16 单元计算，空格也计入长度。从自己的 SDK 接入时，按实际接口定义输入、结果和错误码。
+本例长度按 Java 字符串的 UTF-16 单元计算，空格也计入长度。从自己的 SDK 接入时，按实际接口定义输入、结果和错误码；如需先静态检查第三方 AAR（Manifest、回调接口与 16 KB `.so` 对齐）或自动生成初始 UTS 脚手架，可配合姊妹工具 [aar2uts](https://github.com/LeeJUNhao791/aar2uts) 的 `aar2uts inspect` 与 `aar2uts generate`，再按本指南在 HBuilderX 中制作自定义基座并真机验证。

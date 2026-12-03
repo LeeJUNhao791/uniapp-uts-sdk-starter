@@ -14,7 +14,7 @@
 
 <img src="docs/images/pixel-4-xl-callback.png" width="260" alt="Pixel 4 XL 上的 Android SDK 回调示例，显示最近条码 DEMO-0001 和收到原生 SDK 回调">
 
-截图记录 v0.1.1 的即时回调。v0.2.0 在同一页面增加「延时模拟扫码」。
+上图演示 **v0.1.1** 基线的即时回调；**v0.2.x** 在同一页面补充了「延时模拟扫码」（异步延迟回调与过期订阅过滤）及独立 AAR 替换指南（见下文与 [AAR 替换示例](docs/replace-aar.md)）。
 
 ## 1. 构建和验证示例 AAR
 
@@ -67,7 +67,12 @@ cd android-sdk
 
 把你的 AAR/JAR 放到插件的 `utssdk/app-android/libs/`。如果 SDK 有 Maven 坐标，优先在 `app-android/config.json` 的 `dependencies` 中使用 Maven 依赖。按 SDK 文档补所需的权限、资源、混淆规则和依赖，再替换 UTS 桥里的类名、类型和生命周期方法。 [DCloud Android 原生配置](https://uniapp.dcloud.net.cn/plugin/uts-plugin.html#android%E5%B9%B3%E5%8F%B0%E5%8E%9F%E7%94%9F%E9%85%8D%E7%BD%AE)
 
-如果需要配合工具生成或辅助编写现有 AAR 的 UTS 封装，可参考姊妹工具 [aar2uts](https://github.com/LeeJUNhao791/aar2uts)。
+### 配合姊妹工具 `aar2uts`
+
+本仓库提供可运行 Gradle + HBuilderX + Vue 3 的最小起手项目与真机回调参考；如果你已有现成的第三方 `.aar` / `.jar`，可配合姊妹工具 [aar2uts](https://github.com/LeeJUNhao791/aar2uts)（纯 Python 3.11+ 标准库实现，静态检查与脚手架生成阶段无需 JDK 或 Gradle）辅助接入：
+
+- **`aar2uts inspect <sdk.aar>`**：静态检查 `AndroidManifest.xml`（包名、`minSdkVersion`、权限、`<service>`/`<receiver>`）、JVM `.class` 公开方法与回调接口，以及 64 位 `.so` 的 16 KB ELF `PT_LOAD` 页对齐状态，并输出结构化 JSON 诊断。
+- **`aar2uts generate <sdk.aar> --out <新插件目录> --plugin-id <插件ID>`**：按本仓库同一套 `@UTSJS.keepAlive` 与 `activeSubscriptionId` 过期订阅防护模式生成全新的 `utssdk` 初始插件脚手架（拒绝覆盖已存在的 `--out` 目录）。生成后仍需人工细化类型与原生配置，并按本仓库流程在 HBuilderX 中打 Android 自定义调试基座完成真机验证。
 
 旧式插件通过 `uni.requireNativePlugin()` 获取模块，通常通过全局事件收结果。迁移后从 `uni_modules` 直接导入函数，原生结果经类型化回调送给页面。持续回调使用 `@UTSJS.keepAlive`。调用方应在一个页面会话里注册一次，并在离开时调用 `stopScan()`，释放原生 SDK 的监听器。 [DCloud 持续回调指南](https://uniapp.dcloud.net.cn/plugin/uts-plugin.html#keepalive)
 
