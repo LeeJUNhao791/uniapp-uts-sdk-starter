@@ -14,7 +14,8 @@
 
 当前源码候选 **v0.3.0-preview.1** 新增[主线程派发与排队交付时检查](docs/callback-delivery.md)。
 目标为 uni-app Vue 3 Android / 现有 HBuilderX 5.07；默认 Java 模拟 SDK 保留。本次
-新增桥接目前只有 Java 与源模板/模拟调度证据，下面的历史设备记录不覆盖此改动。
+新增桥接已有 Java、源模板/模拟调度，以及两个限定模块的 UTS→Kotlin/类型编译证据；
+完整工程打包与设备桥接未验证，下面的历史设备记录不覆盖此改动。
 
 <img src="docs/images/pixel-4-xl-callback.png" width="260" alt="Pixel 4 XL 上的 Android SDK 回调示例，显示最近条码 DEMO-0001 和收到原生 SDK 回调">
 

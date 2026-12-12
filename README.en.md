@@ -2,9 +2,10 @@
 
 Current source candidate **v0.3.0-preview.1** adds [main dispatch and a check inside queued delivery](docs/callback-delivery.md)
 for the known void/String listener on uni-app Vue 3 Android / the observed
-HBuilderX 5.07 toolchain. Delivery becomes asynchronous. Java and source/mock
-scheduler tests cover the change; the historical device results below do not
-validate this new bridge code. The existing Java demo SDK is unchanged.
+HBuilderX 5.07 toolchain. Delivery becomes asynchronous. Java/source mock tests
+and two finite real UTS-to-Kotlin/Kotlin type compilation scenes passed; full
+project packaging and device bridge behavior remain unverified. The historical
+device results below do not validate this new bridge code. The Java demo SDK is unchanged.
 
 [简体中文](README.md) · [Android AAR build checks](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml) · [Latest source release](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/latest)
 
