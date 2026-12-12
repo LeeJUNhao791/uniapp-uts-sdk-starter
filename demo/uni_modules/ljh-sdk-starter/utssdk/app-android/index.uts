@@ -1,17 +1,27 @@
 import DemoScanListener from 'io.github.leejunhao791.utssdkstarter.DemoScanListener'
 import DemoScanner from 'io.github.leejunhao791.utssdkstarter.DemoScanner'
+import { UTSAndroid } from 'io.dcloud.uts'
 import { ScanCallback, SimulateScan, StopScan } from '../interface.uts'
 
 const scanner = new DemoScanner()
+let activeSubscriptionId: number = 0
+let activeCallback: ScanCallback | null = null
 
 @UTSJS.keepAlive
 export function onScan(callback: ScanCallback): boolean {
+  if (activeCallback != null) return false
+  const subscriptionId = ++activeSubscriptionId
   const listener = new (class implements DemoScanListener {
     override onScan(code: string): void {
-      callback(code)
+      UTSAndroid.getDispatcher("main").async((_) => {
+        if (subscriptionId !== activeSubscriptionId || activeCallback !== callback) return
+        callback(code)
+      }, null)
     }
   })
-  return scanner.start(listener)
+  const started = scanner.start(listener)
+  if (started) activeCallback = callback
+  return started
 }
 
 export const simulateScan: SimulateScan = (): boolean => {
@@ -23,5 +33,7 @@ export const simulateDelayedScan: SimulateScan = (): boolean => {
 }
 
 export const stopScan: StopScan = (): void => {
+  activeSubscriptionId += 1
+  activeCallback = null
   scanner.stop()
 }

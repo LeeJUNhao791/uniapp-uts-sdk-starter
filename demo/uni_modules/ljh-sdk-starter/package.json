@@ -1,10 +1,10 @@
 {
   "id": "ljh-sdk-starter",
   "displayName": "Android AAR Callback Starter",
-  "version": "0.2.0",
+  "version": "0.3.0-preview.1",
   "description": "An Android UTS bridge for a source-built demo SDK.",
   "keywords": ["UTS", "Android", "AAR"],
-  "engines": { "HBuilderX": "^5.05" },
+  "engines": { "HBuilderX": "^5.07" },
   "dcloudext": { "type": "uts" },
   "uni_modules": { "dependencies": [], "encrypt": [] }
 }

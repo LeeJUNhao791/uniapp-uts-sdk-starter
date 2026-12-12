@@ -25,6 +25,8 @@ jobs:
       - name: Build both examples and run Java tests
         working-directory: android-sdk
         run: ./gradlew --no-daemon verifyDemoScanner stageDemoAar :text-check:verifyTextCheck :text-check:assembleRelease
+      - name: Check callback delivery with a deterministic mock dispatcher
+        run: node tests/callback_delivery.cjs demo/uni_modules/ljh-sdk-starter/utssdk/app-android/index.uts onScan stopScan stopScan onScan demo/pages/index/index.vue
       - name: Verify the staged AAR and public manifest
         run: |
           built=android-sdk/build/outputs/aar/demo-scanner-release.aar
