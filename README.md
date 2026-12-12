@@ -12,6 +12,11 @@
 
 [Android 图文上手指南](docs/android-quickstart.md) · [示例 AAR 构建检查](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml)
 
+当前源码候选 **v0.3.0-preview.1** 新增[主线程派发与排队交付时检查](docs/callback-delivery.md)。
+目标为 uni-app Vue 3 Android / 现有 HBuilderX 5.07；默认 Java 模拟 SDK 保留。本次
+新增桥接已有 Java、源模板/模拟调度，以及两个限定模块的 UTS→Kotlin/类型编译证据；
+完整工程打包与设备桥接未验证，下面的历史设备记录不覆盖此改动。
+
 <img src="docs/images/pixel-4-xl-callback.png" width="260" alt="Pixel 4 XL 上的 Android SDK 回调示例，显示最近条码 DEMO-0001 和收到原生 SDK 回调">
 
 上图演示 **v0.1.1** 基线的即时回调；**v0.2.x** 在同一页面补充了「延时模拟扫码」（异步延迟回调与过期订阅过滤）及独立 AAR 替换指南（见下文与 [AAR 替换示例](docs/replace-aar.md)）。
@@ -77,6 +82,10 @@ cd android-sdk
 旧式插件通过 `uni.requireNativePlugin()` 获取模块，通常通过全局事件收结果。迁移后从 `uni_modules` 直接导入函数，原生结果经类型化回调送给页面。持续回调使用 `@UTSJS.keepAlive`。调用方应在一个页面会话里注册一次，并在离开时调用 `stopScan()`，释放原生 SDK 的监听器。 [DCloud 持续回调指南](https://uniapp.dcloud.net.cn/plugin/uts-plugin.html#keepalive)
 
 `simulateDelayedScan()` 返回 `true` 表示请求已排队。结果由 Java 工作线程产生，并通过原有回调送回页面。Java 用订阅编号判断请求是否仍有效。页面也检查当前的订阅编号，以忽略已经进入 UTS 桥、但到达页面时已过期的结果。
+
+预览桥在 UTS 主线程派发的闭包内再核对订阅编号与接收方；`stopScan()` 在停止原生
+监听之前先失效旧队列任务。回调现在异步交付，停止、页面隐藏/卸载与重订阅场景详见
+[派发说明及验证边界](docs/callback-delivery.md)。
 
 如果能编译但手机收不到回调，依次核对 USB 调试、实际启动的基座、基座打包时间、AAR 是否是最新构建、Java 回调是否触发，以及页面是否已停止监听。
 
