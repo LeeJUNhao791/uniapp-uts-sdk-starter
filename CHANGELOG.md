@@ -4,7 +4,9 @@ Dates are GitHub Release publication dates in UTC.
 
 ## Unreleased
 
-### v0.3.0-preview.1 source candidate
+## [v0.3.0-preview.1](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/tag/v0.3.0-preview.1) - 2026-12-12
+
+*(Source preview; full HBuilderX project packaging, JS↔UTS runtime bridge, and physical-device acceptance remain unverified and separate from historical `v0.1.1` / `v0.2.1` device records.)*
 
 - Dispatch the known void/String scan callback with the uni-app Android/5.07 platform main dispatcher, checking the captured subscription token and receiver inside queued delivery. Invalidate before native stop; retain keepAlive, native worker cancellation and page hide/unload cleanup.
 - Add deterministic source/mock scheduler regressions and CI coverage for ordered delivery, duplicate registration, stop/restart with a reused receiver, queued unload and observable errors. Delivery timing becomes asynchronous, so this is a new preview rather than a claim of already verified device compatibility.

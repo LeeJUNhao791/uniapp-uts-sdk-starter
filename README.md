@@ -3,7 +3,7 @@
 [English quickstart](README.en.md)
 
 [![main 分支 Android AAR 构建](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml)
-[![最新版本](https://img.shields.io/github/v/release/LeeJUNhao791/uniapp-uts-sdk-starter)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/latest)
+[![发布版本](https://img.shields.io/github/v/release/LeeJUNhao791/uniapp-uts-sdk-starter?include_prereleases)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 一个可从源码构建的 Android AAR、一个 uni-app UTS 插件和一个 Vue 3 示例页。点「模拟扫码」或「延时模拟扫码」，页面收到原生 AAR 回调并显示 `DEMO-0001`。示例无需 PDA、厂商 SDK 或网络服务。

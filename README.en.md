@@ -1,9 +1,9 @@
 # uniapp-uts-sdk-starter
 
-[简体中文](README.md) · [Latest source release](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/latest)
+[简体中文](README.md) · [Source releases](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases)
 
 [![Android AAR build on main](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml)
-[![Latest release](https://img.shields.io/github/v/release/LeeJUNhao791/uniapp-uts-sdk-starter)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/latest)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/uniapp-uts-sdk-starter?include_prereleases)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A source-buildable Android AAR, a uni-app UTS plugin, and a Vue 3 demo page. Tap **Simulate scan** (「模拟扫码」) or **Simulate delayed scan** (「延时模拟扫码」) to receive a native AAR callback displaying `DEMO-0001`. The sample requires no PDA hardware, vendor SDK, or backend service.
