@@ -10,3 +10,5 @@
 *.jks
 *.keystore
 demo/uni_modules/*/utssdk/app-android/libs/*.aar
+**/__pycache__/
+*.pyc

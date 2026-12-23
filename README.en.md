@@ -10,13 +10,15 @@ A source-buildable Android AAR, a uni-app UTS plugin, and a Vue 3 demo page. Tap
 
 Targeted at **uni-app Vue 3 Android apps** with `minSdk` configured to 23. The example emits a simulated barcode so you can verify how your own AAR integrates into uni-app.
 
-[Android quickstart (Chinese)](docs/android-quickstart.md) · [Android AAR build checks](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml)
+[Android quickstart (Chinese)](docs/android-quickstart.md) · [Android AAR build checks](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml) · [v0.3 delivery notes](docs/callback-delivery.md)
 
-Current source candidate **v0.3.0-preview.1** adds [main-thread dispatch and a queued-delivery check](docs/callback-delivery.md) for the known void/String listener on uni-app Vue 3 Android / the observed HBuilderX 5.07 toolchain; the default Java demo SDK is unchanged. This preview adds existing Java tests, source-template / mock-scheduler tests, and real UTS-to-Kotlin / Kotlin type-compilation evidence for two scoped modules. Full project packaging and device bridge behavior remain unverified, and the historical device records below do not validate this change.
+### v0.3.0-preview.1 Async Main-Thread Callback & Offline Verification
 
-<img src="docs/images/pixel-4-xl-callback.png" width="260" alt="The sample app on a Pixel 4 XL showing the DEMO-0001 callback result">
+![uniapp-uts-sdk-starter v0.3.0-preview.1 15-second offline verification demo showing mock main-thread dispatch checks, Java SDK worker tests, empty public AppID check, and 2026-12-12 scoped compile boundaries](docs/images/uts-v03-demo.gif)
 
-The screenshot above demonstrates the **v0.1.1** immediate-callback baseline; **v0.2.x** adds **Simulate delayed scan** (asynchronous delayed callbacks with stale-subscription filtering) on the same page and the standalone AAR replacement guide (below and [docs/replace-aar.md](docs/replace-aar.md)).
+![uniapp-uts-sdk-starter v0.3.0-preview.1 async main-thread callback and 3-layer stale-subscription guard architecture](docs/images/uts-v03-flow.svg)
+
+> **Offline verification scope & honest provenance (`v0.3.0-preview.1`)**: The current source candidate targets **uni-app Vue 3 Android / the observed HBuilderX 5.07 toolchain**, adding [main-thread dispatch and a queued-delivery check](docs/callback-delivery.md) while keeping the default Java demo SDK unchanged. The 15-second GIF above is rendered from real local offline check outputs ([sanitized transcript](docs/images/uts-v03-transcript.txt) · [renderer script](scripts/render_v03_demo.py) · [2026-12-12 compile record](docs/callback-compile-20261212.json)) covering the deterministic Node mock dispatcher, real Java thread tests, empty public AppID check, and scoped UTS-to-Kotlin / Kotlin type compilation for two modules. It does **not** cover full HBuilderX project packaging, APK installation, live JS↔UTS runtime bridge behavior, or physical-device acceptance (the historical `v0.1.1` Pixel 4 XL record below does not validate this preview).
 
 ## 1. Build and verify the sample AAR
 
@@ -37,6 +39,12 @@ cd android-sdk
 ```
 
 After printing `PASS DemoScanner lifecycle and callbacks`, `stageDemoAar` copies `demo-scanner-release.aar` into `demo/uni_modules/ljh-sdk-starter/utssdk/app-android/libs/`. Re-running the same command updates that file. The AAR is built from the Java sources in this repository.
+
+Run the deterministic `v0.3.0-preview.1` main-thread callback delivery regression check offline with Node (no npm packages required):
+
+```sh
+node tests/callback_delivery.cjs demo/uni_modules/ljh-sdk-starter/utssdk/app-android/index.uts onScan stopScan stopScan onScan demo/pages/index/index.vue
+```
 
 ## 2. Verify in an Android app
 
@@ -91,10 +99,16 @@ If the project compiles but the phone receives no callbacks, check in order: USB
 
 ## Verification record
 
-- **GitHub Actions**: Builds both sample AARs from a clean checkout, runs Java tests, verifies the staged scanner AAR copy, and checks that the public AppID is empty.
-- **Windows / JDK 17 / Android SDK 35**: Gradle build, AAR staging, and Java listener lifecycle tests (including delayed callbacks) passed.
-- **HBuilderX 5.07**: Local compiler generated uni-app Android page assets and the Kotlin bridge, and copied the same AAR.
-- **2026-11-16, Pixel 4 XL / Android 11 (API 30)** *(historical v0.1.1 baseline; does not validate `v0.3.0-preview.1`)*: Tested with an HBuilderX 5.07 custom debug base. Count stayed `0` before listening, received `DEMO-0001` twice after starting, stayed `2` after stopping, incremented to `3` after restarting, and stayed `3` after backgrounding and returning. Confirmed the APK installed on the phone matched the local custom base SHA-256.
+- **GitHub Actions**: Builds both sample AARs from a clean checkout, runs Java tests, runs `tests/callback_delivery.cjs`, verifies the staged scanner AAR copy, and checks that the public AppID is empty.
+- **Local offline checks (`v0.3.0-preview.1`)**: JDK 17 compilation and execution of `DemoScannerTest` and `TextCheckerTest` passed, Node 22 ran `tests/callback_delivery.cjs` cleanly, and public `manifest.json` AppID is empty (see [sanitized transcript](docs/images/uts-v03-transcript.txt) and [renderer script](scripts/render_v03_demo.py)).
+- **HBuilderX 5.07 scoped compile (2026-12-12)**: Independently copied starter module and `aar2uts`-generated source fixture plugin both passed real UTS-to-Kotlin transpilation and K2JVMCompiler type compilation (all four stages exit 0; see [compile record](docs/callback-compile-20261212.json); excludes full project packaging and device execution).
+- **2026-11-16, Pixel 4 XL / Android 11 (API 30)** *(historical `v0.1.1` baseline; does not validate `v0.3.0-preview.1`)*: Tested with an HBuilderX 5.07 custom debug base. Count stayed `0` before listening, received `DEMO-0001` twice after starting, stayed `2` after stopping, incremented to `3` after restarting, and stayed `3` after backgrounding and returning. Confirmed the APK installed on the phone matched the local custom base SHA-256.
+
+### Historical physical-device evidence (`v0.1.1` baseline)
+
+<img src="docs/images/pixel-4-xl-callback.png" width="260" alt="Historical v0.1.1 sample app on a Pixel 4 XL showing the DEMO-0001 immediate callback result">
+
+The screenshot above is preserved as **historical `v0.1.1` immediate-callback physical-device evidence captured on a Pixel 4 XL on 2026-11-16** (not a `v0.3.0-preview.1` device test); **v0.2.x** added **Simulate delayed scan** and the standalone [AAR replacement guide](docs/replace-aar.md), while `v0.3.0-preview.1` physical-device bridge acceptance must be recorded separately with a newly built custom debug base bound to the candidate SHA.
 
 ## License
 

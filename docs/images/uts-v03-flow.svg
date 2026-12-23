@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540" role="img" aria-labelledby="title desc">
+  <title id="title">uniapp-uts-sdk-starter v0.3.0-preview.1: Async Main-Thread Callback &amp; Stale-Guard Flow</title>
+  <desc id="desc">Architecture and verification flow for uniapp-uts-sdk-starter v0.3.0-preview.1 showing the Java AAR DemoScanner worker thread, UTS Android bridge main-thread dispatch with queued subscription check, Vue 3 page lifecycle guard, and offline verification evidence boundaries.</desc>
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334e68"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338ca"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f4f7fb" rx="12"/>
+
+  <!-- Header -->
+  <text x="32" y="40" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="#102a43">uniapp-uts-sdk-starter | Async Main-Thread Callback &amp; Stale-Guard Flow</text>
+  <text x="32" y="64" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#486581">v0.3.0-preview.1 · uni-app Vue 3 Android (HBuilderX 5.07, minSdk 23) · 3-Layer Stale-Subscription Guard · Offline Verified</text>
+
+  <!-- Column 1: Java Android AAR -->
+  <g transform="translate(32 90)">
+    <rect width="256" height="372" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.5"/>
+    <rect width="256" height="38" rx="10" fill="#102a43"/>
+    <rect y="26" width="256" height="12" fill="#102a43"/>
+    <text x="14" y="24" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">1. Android AAR (Java SDK)</text>
+
+    <g transform="translate(14 52)">
+      <rect width="228" height="84" rx="6" fill="#f8fafc" stroke="#d9e2ec"/>
+      <text x="12" y="21" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#102a43">DemoScanner.start(l)</text>
+      <text x="12" y="39" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#486581">Rejects duplicate listener (false)</text>
+      <text x="12" y="56" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#486581">Increments Java subscriptionId</text>
+      <text x="12" y="73" font-family="Segoe UI, sans-serif" font-size="11" fill="#0f766e">synchronized lifecycle state</text>
+    </g>
+
+    <g transform="translate(14 148)">
+      <rect width="228" height="96" rx="6" fill="#f8fafc" stroke="#d9e2ec"/>
+      <text x="12" y="21" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#102a43">simulateDelayedScan()</text>
+      <text x="12" y="39" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#486581">ScheduledExecutorService (2s)</text>
+      <text x="12" y="56" font-family="Consolas, monospace" font-size="11" fill="#486581">thread: "demo-scan-worker"</text>
+      <text x="12" y="73" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#0f766e">Guard #1: reqSub == subscriptionId</text>
+      <text x="12" y="88" font-family="Consolas, monospace" font-size="10.5" fill="#627d98">listener.onScan("DEMO-0001")</text>
+    </g>
+
+    <g transform="translate(14 256)">
+      <rect width="228" height="80" rx="6" fill="#f8fafc" stroke="#d9e2ec"/>
+      <text x="12" y="21" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#102a43">DemoScanner.stop()</text>
+      <text x="12" y="39" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#486581">Clears native listener = null</text>
+      <text x="12" y="56" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#486581">Drops pending delayed worker</text>
+      <text x="12" y="72" font-family="Segoe UI, sans-serif" font-size="11" fill="#627d98">AAR: demo-scanner-release.aar</text>
+    </g>
+
+    <text x="14" y="356" font-family="Consolas, monospace" font-size="10.5" fill="#486581">Companion: text-check-release.aar</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="288" y1="276" x2="330" y2="276" stroke="#334e68" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <!-- Column 2: UTS Android Bridge (v0.3.0-preview.1) -->
+  <g transform="translate(334 90)">
+    <rect width="292" height="372" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.8"/>
+    <rect width="292" height="38" rx="10" fill="#0f766e"/>
+    <rect y="26" width="292" height="12" fill="#0f766e"/>
+    <text x="14" y="24" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">2. UTS Bridge (v0.3.0-preview.1)</text>
+
+    <text x="16" y="62" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#115e59">@UTSJS.keepAlive onScan(cb)</text>
+    <text x="16" y="79" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334e68">Rejects if activeCallback != null; captures</text>
+    <text x="16" y="95" font-family="Consolas, monospace" font-size="11" fill="#334e68">subscriptionId = ++activeSubscriptionId</text>
+
+    <line x1="16" y1="108" x2="276" y2="108" stroke="#e2e8f0"/>
+
+    <text x="16" y="128" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f766e">Main-Thread Async Dispatch</text>
+    <text x="16" y="145" font-family="Consolas, monospace" font-size="10.8" fill="#102a43">UTSAndroid.getDispatcher("main")</text>
+    <text x="16" y="161" font-family="Consolas, monospace" font-size="10.8" fill="#102a43">  .async((_) =&gt; { ... }, null)</text>
+    <text x="16" y="178" font-family="Segoe UI, sans-serif" font-size="11" fill="#486581">Worker callback never invokes JS inline</text>
+
+    <line x1="16" y1="191" x2="276" y2="191" stroke="#e2e8f0"/>
+
+    <text x="16" y="211" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#b45309">Guard #2 · Queued-Delivery Check</text>
+    <text x="16" y="228" font-family="Consolas, monospace" font-size="10.5" fill="#92400e">if (subscriptionId !== activeSubscriptionId</text>
+    <text x="16" y="244" font-family="Consolas, monospace" font-size="10.5" fill="#92400e"> || activeCallback !== callback) return</text>
+    <text x="16" y="261" font-family="Segoe UI, sans-serif" font-size="11" fill="#486581">Drops stale queued tasks even if same fn reused</text>
+
+    <line x1="16" y1="274" x2="276" y2="274" stroke="#e2e8f0"/>
+
+    <text x="16" y="294" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#991b1b">stopScan() · Invalidate First</text>
+    <text x="16" y="311" font-family="Consolas, monospace" font-size="10.8" fill="#334e68">1) activeSubscriptionId += 1</text>
+    <text x="16" y="327" font-family="Consolas, monospace" font-size="10.8" fill="#334e68">2) activeCallback = null</text>
+    <text x="16" y="343" font-family="Consolas, monospace" font-size="10.8" fill="#334e68">3) scanner.stop()</text>
+    <text x="16" y="360" font-family="Segoe UI, sans-serif" font-size="11" fill="#486581">SDK &amp; receiver exceptions stay observable</text>
+  </g>
+
+  <!-- Connectors 2 -> 3 -->
+  <path d="M 626 146 L 664 146" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M 626 276 L 664 276" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <path d="M 626 404 L 664 404" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Column 3 Top: Vue 3 Page Guard -->
+  <g transform="translate(668 90)">
+    <rect width="280" height="114" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.6"/>
+    <rect width="280" height="30" rx="10" fill="#0f766e"/>
+    <rect y="18" width="280" height="12" fill="#0f766e"/>
+    <text x="14" y="20" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3a. Vue 3 Page (Guard #3)</text>
+    <text x="14" y="49" font-family="Consolas, monospace" font-size="11" fill="#102a43">demo/pages/index/index.vue</text>
+    <text x="14" y="67" font-family="Consolas, monospace" font-size="10.5" fill="#115e59">if (!listening || sub !== id) return</text>
+    <text x="14" y="85" font-family="Consolas, monospace" font-size="10.5" fill="#334e68">onHide(stop) · onUnload(stop)</text>
+    <text x="14" y="103" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#486581">Updates count, lastCode ("DEMO-0001")</text>
+  </g>
+
+  <!-- Column 3 Middle: Offline Automated Checks -->
+  <g transform="translate(668 216)">
+    <rect width="280" height="122" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.6"/>
+    <rect width="280" height="30" rx="10" fill="#3730a3"/>
+    <rect y="18" width="280" height="12" fill="#3730a3"/>
+    <text x="14" y="20" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3b. Offline Checks (Local &amp; CI)</text>
+    <text x="14" y="50" font-family="Consolas, monospace" font-size="10.5" fill="#102a43">tests/callback_delivery.cjs</text>
+    <text x="14" y="67" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#3730a3">Mock main queue, stop/restart, hide/unload</text>
+    <text x="14" y="86" font-family="Consolas, monospace" font-size="10.5" fill="#102a43">DemoScannerTest + TextCheckerTest</text>
+    <text x="14" y="103" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#3730a3">Real Java 2s worker + UTF-16 length checks</text>
+    <text x="14" y="116" font-family="Consolas, monospace" font-size="10" fill="#486581">manifest.json public appid == ""</text>
+  </g>
+
+  <!-- Column 3 Bottom: Scoped Compile Evidence -->
+  <g transform="translate(668 350)">
+    <rect width="280" height="112" rx="10" fill="#ffffff" stroke="#fde68a" stroke-width="1.6"/>
+    <rect width="280" height="30" rx="10" fill="#92400e"/>
+    <rect y="18" width="280" height="12" fill="#92400e"/>
+    <text x="14" y="20" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">3c. Scoped Compile (2026-12-12)</text>
+    <text x="14" y="50" font-family="Consolas, monospace" font-size="10.5" fill="#102a43">docs/callback-compile-20261212.json</text>
+    <text x="14" y="68" font-family="Consolas, monospace" font-size="10.5" fill="#166534">starter: UTS-&gt;Kotlin=0 · K2JVM=0</text>
+    <text x="14" y="85" font-family="Consolas, monospace" font-size="10.5" fill="#166534">fixture: UTS-&gt;Kotlin=0 · K2JVM=0</text>
+    <text x="14" y="103" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#92400e">HBuilderX 5.07 UTS compiler + runtime JARs</text>
+  </g>
+
+  <!-- Footer Caveat -->
+  <rect x="32" y="480" width="916" height="44" rx="6" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="48" y="499" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#92400e">Honest verification boundary (v0.3.0-preview.1):</text>
+  <text x="330" y="499" font-family="Segoe UI, sans-serif" font-size="11.8" fill="#78350f">Java tests, deterministic mock dispatcher, and 2-module UTS/Kotlin compile only.</text>
+  <text x="48" y="516" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#78350f">Full HBuilderX packaging, APK install, JS&lt;-&gt;UTS runtime bridge, and physical-device checks remain unverified (historical v0.1.1 Pixel 4 XL record is separate).</text>
+</svg>
