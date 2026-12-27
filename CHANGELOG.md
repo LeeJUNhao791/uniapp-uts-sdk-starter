@@ -4,6 +4,16 @@ Dates are GitHub Release publication dates in UTC.
 
 ## Unreleased
 
+## [v0.3.0](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/tag/v0.3.0) - 2026-12-27
+
+*(Promoted from `v0.3.0-preview.1`; full HBuilderX project packaging, live JS↔UTS runtime bridge, and physical-device acceptance for `v0.3.0` remain unverified and separate from historical `v0.1.1` / `v0.2.1` Pixel 4 XL device records.)*
+
+- Promote the async main-thread callback delivery release from `v0.3.0-preview.1` to stable `v0.3.0` (`demo/manifest.json` `versionName: "0.3.0"`, `demo/uni_modules/ljh-sdk-starter/package.json` `version: "0.3.0"`), coordinated with sister tool [`aar2uts v0.5.0`](https://github.com/LeeJUNhao791/aar2uts/releases/tag/v0.5.0).
+- Dispatch the known `DemoScanListener.onScan(String): void` callback via `UTSAndroid.getDispatcher("main").async`, re-checking the captured subscription ID and active receiver inside queued delivery and invalidating before `scanner.stop()` while preserving `@UTSJS.keepAlive`, Java worker cancellation, and Vue 3 `onHide`/`onUnload` cleanup (scoped to uni-app Vue 3 Android / observed HBuilderX 5.07 toolchain; delivery timing is asynchronous). [#8](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/8)
+- Add deterministic offline mock-dispatcher regressions (`tests/callback_delivery.cjs`) to CI (`.github/workflows/android-aar.yml`), plus the 2026-12-12 scoped 2-module UTS→Kotlin & K2JVMCompiler compilation record (`docs/callback-compile-20261212.json`) and delivery boundary guide (`docs/callback-delivery.md`). [#8](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/8)
+- Add community conduct and private security reporting policies (`CODE_OF_CONDUCT.md`, `SECURITY.md`). [#9](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/pull/9)
+- Add reproducible 15-second offline verification demo assets (`docs/images/uts-v03-demo.gif`, `docs/images/uts-v03-flow.svg`, `docs/images/uts-v03-transcript.txt`, `scripts/render_v03_demo.py`) and aligned bilingual READMEs (`README.md` and `README.en.md` with stable release badges and honest verification boundaries).
+
 ## [v0.3.0-preview.1](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/tag/v0.3.0-preview.1) - 2026-12-12
 
 *(Source preview; full HBuilderX project packaging, JS↔UTS runtime bridge, and physical-device acceptance remain unverified and separate from historical `v0.1.1` / `v0.2.1` device records.)*

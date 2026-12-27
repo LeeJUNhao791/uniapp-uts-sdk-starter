@@ -1,9 +1,9 @@
-# 回调派发模板预览 / Callback delivery preview
+# 回调派发说明与验证边界 / Callback delivery notes (v0.3.0)
 
-源码候选 `v0.3.0-preview.1` 为已知的 `DemoScanListener.onScan(String): void`
+`v0.3.0`（由 `v0.3.0-preview.1` 晋升稳定版）为已知的 `DemoScanListener.onScan(String): void`
 增加 UTS 平台主线程派发与实际交付时的订阅检查。目标是 **uni-app Vue 3 Android /
-HBuilderX 5.07**；不声称支持 uni-app x 运行时。此次预览改变回调的交付时机为异步，
-因此使用新的 0.3 预览版本。既有 Java SDK 的 2 秒工作线程、订阅 ID 与停止逻辑保留。
+HBuilderX 5.07**；不声称支持 uni-app x 运行时。该版本改变回调的交付时机为异步，
+因此晋升为 0.3 次版本。既有 Java SDK 的 2 秒工作线程、订阅 ID 与停止逻辑保留。
 
 桥保留 `@UTSJS.keepAlive`。每次成功注册捕获订阅编号；在
 `UTSAndroid.getDispatcher("main").async` 的闭包内核对编号和接收方，随后调用回调。
@@ -15,7 +15,7 @@ SDK 与接收方异常没有被捕获或吞掉。
 [DCloud Android 线程说明](https://doc.dcloud.net.cn/uni-app-x/plugin/uts-for-android.html#_2-4-线程环境差异)
 区分 uni-app 默认桥线程与 uni-app x 默认 main 线程，并提供主线程派发写法。
 [UTSAndroid API](https://doc.dcloud.net.cn/uni-app-x/uts/utsandroid.html#getdispatcher)
-在 2026-12-12 读取时已将 getDispatcher 标为废弃、建议 createWorker。本预览固定在
+在 2026-12-12 读取时已将 getDispatcher 标为废弃、建议 createWorker。本实现固定在
 已有 5.07 工具链，不升级全局环境，也不把原生 Handler 当成通用桥接方法。
 
 本地观察到的组件版本：about 插件 `5.07.2026041006`、UTS 编译器
@@ -55,9 +55,9 @@ JAR 的类型编译，四个阶段均退出 0。[编译记录](callback-compile-
 覆盖原 Java SDK 取消层，不能证明新增交付时检查。还需单独核对真实桥接、重复注册
 和异常可观察性，不能用最终页面计数推断所有层都已验证。
 
-English: the source preview adds platform main dispatch and a subscription /
-receiver check inside queued delivery for the known void/String listener.
-Java/source/mock scheduler tests do not establish UTS compilation or actual
-Android/JS bridge behavior. Existing historical device results apply only to
-their original versions. This preview is scoped to the observed uni-app Vue 3
+English: `v0.3.0` (promoted from `v0.3.0-preview.1`) adds platform main dispatch
+and a subscription / receiver check inside queued delivery for the known void/String
+listener. Java/source/mock scheduler tests do not establish full HBuilderX packaging
+or actual Android/JS bridge behavior. Existing historical device results apply only to
+their original versions. This release is scoped to the observed uni-app Vue 3
 Android / 5.07 component set, with no uni-app x runtime claim.

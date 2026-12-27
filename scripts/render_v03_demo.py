@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run offline v0.3.0-preview.1 verification checks and render a 15-second demo GIF + transcript.
+"""Run offline v0.3.0 verification checks and render a 15-second demo GIF + transcript.
 
 Scope (100% offline — no HBuilderX UI run, no Gradle APK packaging, no Android device/emulator):
   1. `node tests/callback_delivery.cjs` on the actual UTS bridge (`index.uts`) and Vue 3 page (`index.vue`)
@@ -296,7 +296,7 @@ def _render_gif(
             f"  [PASS] {fixture_scene['id']:<30} to_kotlin={fixture_scene['to_kotlin_exit']}  kotlin_compile={fixture_scene['kotlin_type_compile_exit']}",
         ),
         (c_muted, False, ""),
-        (c_amber, True, "Honest Verification Boundary (v0.3.0-preview.1):"),
+        (c_amber, True, "Honest Verification Boundary (v0.3.0):"),
         (
             c_amber,
             False,
@@ -309,7 +309,7 @@ def _render_gif(
         ),
         (c_muted, False, ""),
         (c_cyan, False, "Offline verification only — historical v0.1.1 Pixel 4 XL screenshot does not"),
-        (c_cyan, False, "validate v0.3.0-preview.1. Build a custom debug base to verify on hardware."),
+        (c_cyan, False, "validate v0.3.0. Build a custom debug base to verify on hardware."),
     ]
 
     # 12 frames totaling exactly 15,000 ms
@@ -351,7 +351,7 @@ def _render_gif(
 
         draw.text(
             (96, 21),
-            "uniapp-uts-sdk-starter v0.3.0-preview.1 — Offline Verification",
+            "uniapp-uts-sdk-starter v0.3.0 — Offline Verification",
             fill=c_text,
             font=font_title,
         )
@@ -396,7 +396,7 @@ def _render_gif(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run offline v0.3.0-preview.1 verification checks and optionally render demo GIF/transcript."
+        description="Run offline v0.3.0 verification checks and optionally render demo GIF/transcript."
     )
     parser.add_argument(
         "--write-assets",
@@ -445,7 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     compile_ev = _load_compile_evidence()
 
     transcript_lines = [
-        "=== uniapp-uts-sdk-starter v0.3.0-preview.1 offline verification transcript ===",
+        "=== uniapp-uts-sdk-starter v0.3.0 offline verification transcript ===",
         "Scope: deterministic Node mock-dispatcher test on actual UTS/Vue sources, real Java",
         "       DemoScannerTest & TextCheckerTest runs, public manifest check, and recorded",
         "       2026-12-12 scoped UTS->Kotlin / Kotlin type-compile evidence.",

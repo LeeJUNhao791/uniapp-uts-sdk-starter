@@ -1,4 +1,4 @@
-=== uniapp-uts-sdk-starter v0.3.0-preview.1 offline verification transcript ===
+=== uniapp-uts-sdk-starter v0.3.0 offline verification transcript ===
 Scope: deterministic Node mock-dispatcher test on actual UTS/Vue sources, real Java
        DemoScannerTest & TextCheckerTest runs, public manifest check, and recorded
        2026-12-12 scoped UTS->Kotlin / Kotlin type-compile evidence.
@@ -7,17 +7,17 @@ Excluded: Gradle Android AAR packaging, full HBuilderX project packaging, APK in
 
 [1/4] node tests/callback_delivery.cjs demo/uni_modules/ljh-sdk-starter/utssdk/app-android/index.uts onScan stopScan stopScan onScan demo/pages/index/index.vue
 runtime: Node v22.14.0
-exit=0 (89.4 ms)
+exit=0 (113.5 ms)
 PASS deterministic main delivery, ordered arguments, stop/restart, unload, and observable errors
 
 [2/4] javac --release 8 + java io.github.leejunhao791.utssdkstarter.DemoScannerTest
 compiler: javac 17.0.14
-exit=0 (11118.1 ms)
+exit=0 (11870.5 ms)
 PASS DemoScanner lifecycle and callbacks
 
 [3/4] javac --release 8 + java io.github.leejunhao791.textcheck.TextCheckerTest
 compiler: javac 17.0.14
-exit=0 (1020.0 ms)
+exit=0 (1539.0 ms)
 PASS TextChecker success, empty input and UTF-16 length
 
 [4/4] Public manifest & recorded scoped compile evidence (docs/callback-compile-20261212.json)

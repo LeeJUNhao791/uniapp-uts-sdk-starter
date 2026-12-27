@@ -3,7 +3,7 @@
 [English quickstart](README.en.md) · [发布版本](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases)
 
 [![main 分支 Android AAR 构建](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml)
-[![发布版本](https://img.shields.io/github/v/release/LeeJUNhao791/uniapp-uts-sdk-starter?include_prereleases)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases)
+[![发布版本](https://img.shields.io/github/v/release/LeeJUNhao791/uniapp-uts-sdk-starter)](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/releases/latest)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 一个可从源码构建的 Android AAR、一个 uni-app UTS 插件和一个 Vue 3 示例页。点「模拟扫码」或「延时模拟扫码」，页面收到原生 AAR 回调并显示 `DEMO-0001`。示例无需 PDA、厂商 SDK 或网络服务。
@@ -12,13 +12,13 @@
 
 [Android 图文上手指南](docs/android-quickstart.md) · [示例 AAR 构建检查](https://github.com/LeeJUNhao791/uniapp-uts-sdk-starter/actions/workflows/android-aar.yml) · [v0.3 派发说明](docs/callback-delivery.md)
 
-### v0.3.0-preview.1 异步主线程回调与离线验证演示
+### v0.3.0 异步主线程回调与离线验证演示
 
-![uniapp-uts-sdk-starter v0.3.0-preview.1 15 秒离线验证演示，包含模拟主线程派发检查、Java SDK 线程测试、公共 AppID 检查及 2026-12-12 限定编译边界](docs/images/uts-v03-demo.gif)
+![uniapp-uts-sdk-starter v0.3.0 15 秒离线验证演示，包含模拟主线程派发检查、Java SDK 线程测试、公共 AppID 检查及 2026-12-12 限定编译边界](docs/images/uts-v03-demo.gif)
 
-![uniapp-uts-sdk-starter v0.3.0-preview.1 异步主线程回调与三层过期订阅防护架构图](docs/images/uts-v03-flow.svg)
+![uniapp-uts-sdk-starter v0.3.0 异步主线程回调与三层过期订阅防护架构图](docs/images/uts-v03-flow.svg)
 
-> **离线验证范围与透明声明（`v0.3.0-preview.1`）**：当前源码候选面向 **uni-app Vue 3 Android / 观察到的 HBuilderX 5.07 工具链**，新增[主线程派发与排队交付时检查](docs/callback-delivery.md)，默认 Java 模拟 SDK 保留。上方 15 秒 GIF 由本地离线校验脚本真实输出渲染（[完整脱敏日志](docs/images/uts-v03-transcript.txt) · [渲染脚本](scripts/render_v03_demo.py) · [2026-12-12 编译记录](docs/callback-compile-20261212.json)），仅覆盖 Node 确定性模拟调度、真实 Java 线程测试、空公共 AppID 检查及两个限定模块的 UTS→Kotlin/类型编译；**不含**完整 HBuilderX 工程打包、APK 安装、真机 JS↔UTS 运行时桥接或实机验收（下方历史 `v0.1.1` Pixel 4 XL 真机记录不覆盖此预览版本）。
+> **离线验证范围与透明声明（`v0.3.0`）**：当前稳定版面向 **uni-app Vue 3 Android / 观察到的 HBuilderX 5.07 工具链**，包含[主线程派发与排队交付时检查](docs/callback-delivery.md)，默认 Java 模拟 SDK 保留。上方 15 秒 GIF 由本地离线校验脚本真实输出渲染（[完整脱敏日志](docs/images/uts-v03-transcript.txt) · [渲染脚本](scripts/render_v03_demo.py) · [2026-12-12 编译记录](docs/callback-compile-20261212.json)），仅覆盖 Node 确定性模拟调度、真实 Java 线程测试、空公共 AppID 检查及两个限定模块的 UTS→Kotlin/类型编译；**不含**完整 HBuilderX 工程打包、APK 安装、真机 JS↔UTS 运行时桥接或实机验收（下方历史 `v0.1.1` Pixel 4 XL 真机记录不覆盖 `v0.3.0`）。
 
 ## 1. 构建和验证示例 AAR
 
@@ -40,7 +40,7 @@ cd android-sdk
 
 看到 `PASS DemoScanner lifecycle and callbacks` 后，`stageDemoAar` 会把 `demo-scanner-release.aar` 复制到 `demo/uni_modules/ljh-sdk-starter/utssdk/app-android/libs/`。再次执行同一命令会更新该文件。AAR 由仓库里的 Java 源码生成。
 
-可使用本地 Node（无需安装 npm 包）离线运行 `v0.3.0-preview.1` 的确定性主线程派发与过期回调回归检查：
+可使用本地 Node（无需安装 npm 包）离线运行 `v0.3.0` 的确定性主线程派发与过期回调回归检查：
 
 ```sh
 node tests/callback_delivery.cjs demo/uni_modules/ljh-sdk-starter/utssdk/app-android/index.uts onScan stopScan stopScan onScan demo/pages/index/index.vue
@@ -84,7 +84,7 @@ node tests/callback_delivery.cjs demo/uni_modules/ljh-sdk-starter/utssdk/app-and
 
 ### 配合姊妹工具 `aar2uts`
 
-本仓库提供可运行 Gradle + HBuilderX + Vue 3 的最小起手项目与真机回调参考；如果你已有现成的第三方 `.aar` / `.jar`，可配合姊妹工具 [aar2uts](https://github.com/LeeJUNhao791/aar2uts)（纯 Python 3.11+ 标准库实现，静态检查与脚手架生成阶段无需 JDK 或 Gradle）辅助接入：
+本仓库提供可运行 Gradle + HBuilderX + Vue 3 的最小起手项目与真机回调参考；如果你已有现成的第三方 `.aar` / `.jar`，可配合姊妹工具 [aar2uts v0.5.0](https://github.com/LeeJUNhao791/aar2uts)（纯 Python 3.11+ 标准库实现，静态检查与脚手架生成阶段无需 JDK 或 Gradle）辅助接入：
 
 - **`aar2uts inspect <sdk.aar>`**：静态检查 `AndroidManifest.xml`（包名、`minSdkVersion`、权限、`<service>`/`<receiver>`）、JVM `.class` 公开方法与回调接口，以及 64 位 `.so` 的 16 KB ELF `PT_LOAD` 页对齐状态，并输出结构化 JSON 诊断。
 - **`aar2uts generate <sdk.aar> --out <新插件目录> --plugin-id <插件ID>`**：按本仓库同一套 `@UTSJS.keepAlive` 与 `activeSubscriptionId` 过期订阅防护模式生成全新的 `utssdk` 初始插件脚手架（拒绝覆盖已存在的 `--out` 目录）。生成后仍需人工细化类型与原生配置，并按本仓库流程在 HBuilderX 中打 Android 自定义调试基座完成真机验证。
@@ -93,22 +93,22 @@ node tests/callback_delivery.cjs demo/uni_modules/ljh-sdk-starter/utssdk/app-and
 
 `simulateDelayedScan()` 返回 `true` 表示请求已排队。结果由 Java 工作线程产生，并通过原有回调送回页面。Java 用订阅编号判断请求是否仍有效。页面也检查当前的订阅编号，以忽略已经进入 UTS 桥、但到达页面时已过期的结果。
 
-在 **v0.3.0-preview.1** 中，预览桥在 UTS 主线程派发的闭包内再核对订阅编号与接收方；`stopScan()` 在停止原生监听之前先失效旧队列任务。回调现在异步交付，停止、页面隐藏/卸载与重订阅场景详见[派发说明及验证边界](docs/callback-delivery.md)。
+在 **v0.3.0** 中，Android UTS 桥在 UTS 主线程派发的闭包内再核对订阅编号与接收方；`stopScan()` 在停止原生监听之前先失效旧队列任务。回调现在异步交付，停止、页面隐藏/卸载与重订阅场景详见[派发说明及验证边界](docs/callback-delivery.md)。
 
 如果能编译但手机收不到回调，依次核对 USB 调试、实际启动的基座、基座打包时间、AAR 是否是最新构建、Java 回调是否触发，以及页面是否已停止监听。
 
 ## 验证记录
 
 - **GitHub Actions**：从干净检出构建两个示例 AAR、运行 Java 测试、运行 `tests/callback_delivery.cjs` 确定性回调回归、核对扫码 AAR 副本并检查公开 AppID 为空。
-- **本地离线检查（`v0.3.0-preview.1`）**：JDK 17 编译并运行 `DemoScannerTest` 与 `TextCheckerTest` 通过，Node 22 运行 `tests/callback_delivery.cjs` 通过，公开 `manifest.json` AppID 为空（见[脱敏日志](docs/images/uts-v03-transcript.txt)与[渲染脚本](scripts/render_v03_demo.py)）。
+- **本地离线检查（`v0.3.0`）**：JDK 17 编译并运行 `DemoScannerTest` 与 `TextCheckerTest` 通过，Node 22 运行 `tests/callback_delivery.cjs` 通过，公开 `manifest.json` AppID 为空（见[脱敏日志](docs/images/uts-v03-transcript.txt)与[渲染脚本](scripts/render_v03_demo.py)）。
 - **HBuilderX 5.07 限定编译（2026-12-12）**：独立复制的 starter 模块与 `aar2uts` 生成的源码 fixture 插件均通过真实 UTS→Kotlin 与 K2JVMCompiler 类型编译（四阶段均退出 0，详见[编译记录](docs/callback-compile-20261212.json)；不含完整工程打包与设备运行验证）。
-- **2026-11-16，Pixel 4 XL / Android 11（API 30）** *（历史 `v0.1.1` 基线记录；不验证 `v0.3.0-preview.1`）*：使用 HBuilderX 5.07 自定义基座实测。未监听时回调为 0，开启后连续收到两次 `DEMO-0001`，停止后计数保持 2，重新监听后增至 3，切到后台再返回后模拟扫码仍保持 3。已核对手机上安装的 APK 与本地自定义基座 SHA-256 一致。
+- **2026-11-16，Pixel 4 XL / Android 11（API 30）** *（历史 `v0.1.1` 基线记录；不验证 `v0.3.0`）*：使用 HBuilderX 5.07 自定义基座实测。未监听时回调为 0，开启后连续收到两次 `DEMO-0001`，停止后计数保持 2，重新监听后增至 3，切到后台再返回后模拟扫码仍保持 3。已核对手机上安装的 APK 与本地自定义基座 SHA-256 一致。
 
 ### 历史真机验证留证（`v0.1.1` 基线）
 
 <img src="docs/images/pixel-4-xl-callback.png" width="260" alt="Pixel 4 XL 上的历史 v0.1.1 Android SDK 回调示例，显示最近条码 DEMO-0001 和收到原生 SDK 回调">
 
-上图为 **2026-11-16 在 Pixel 4 XL 真机上留存的 `v0.1.1` 历史即时回调基线截图**（非 `v0.3.0-preview.1` 真机结果）；后续 **v0.2.x** 在同一页面补充了「延时模拟扫码」与独立[AAR 替换示例](docs/replace-aar.md)，而 **v0.3.0-preview.1** 的真机桥接验收需另行打包自定义基座并绑定候选 SHA 单独记录。
+上图为 **2026-11-16 在 Pixel 4 XL 真机上留存的 `v0.1.1` 历史即时回调基线截图**（非 `v0.3.0` 真机结果）；后续 **v0.2.x** 在同一页面补充了「延时模拟扫码」与独立[AAR 替换示例](docs/replace-aar.md)，而 **v0.3.0** 的真机桥接验收需另行打包自定义基座并绑定发布 SHA 单独记录。
 
 ## 开源许可
 
